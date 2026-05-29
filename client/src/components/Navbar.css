@@ -1,0 +1,213 @@
+.navbar {
+    background-color: var(--bg-primary);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: all var(--transition);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.navbar-brand-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    text-decoration: none;
+}
+
+.brand-logo-img {
+    height: 48px;
+    /* Slightly larger to fit the elegant logo */
+    width: auto;
+    object-fit: contain;
+}
+
+.brand-text-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-title {
+    font-family: 'Playfair Display', serif, var(--font-heading);
+    /* Elegant serif font fallback */
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    /* Matching the green/warm branding tone */
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+}
+
+.brand-tagline {
+    font-family: 'Inter', var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+}
+
+/* Fade-In Animation */
+@keyframes slowFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-logo {
+    animation: slowFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.nav-menu {
+    display: none;
+}
+
+.nav-actions {
+    display: none;
+}
+
+.mobile-menu-icon {
+    display: block;
+    color: var(--text-primary);
+}
+
+/* Base button styles for nav */
+.nav-btn-outline,
+.nav-btn-primary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-5);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.nav-btn-outline {
+    border: 2px solid var(--border);
+    color: var(--text-primary);
+}
+
+.nav-btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.nav-btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.nav-btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+    color: white;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-primary);
+    padding: 0 var(--spacing-4) var(--spacing-8);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--transition);
+}
+
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mobile-nav-link {
+    padding: var(--spacing-4) 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.mobile-nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-6);
+}
+
+.mobile-nav-actions .nav-btn-outline,
+.mobile-nav-actions .nav-btn-primary {
+    justify-content: center;
+    padding: var(--spacing-3);
+}
+
+/* Responsive Desktop */
+@media (min-width: 768px) {
+    .mobile-menu-icon {
+        display: none;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: var(--spacing-8);
+    }
+
+    .nav-link {
+        color: var(--text-secondary);
+        font-weight: 500;
+        position: relative;
+        padding: var(--spacing-2) 0;
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: width var(--transition);
+    }
+
+    .nav-link:hover {
+        color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+
+    .nav-link.active {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-3);
+    }
+}

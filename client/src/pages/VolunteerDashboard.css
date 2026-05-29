@@ -1,0 +1,327 @@
+.volunteer-dashboard {
+    min-height: calc(100vh - 80px - 300px);
+    padding: var(--spacing-8) 0 var(--spacing-16);
+    background-color: var(--bg-secondary);
+}
+
+.volunteer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+}
+
+.section-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-4);
+    color: var(--text-primary);
+}
+
+/* Tracking Card Maps & UI */
+.tracking-card {
+    overflow: hidden;
+}
+
+.tracking-map-mock {
+    position: relative;
+    height: 200px;
+    background-color: #E2E8F0;
+    background-image:
+        linear-gradient(#CBD5E1 1px, transparent 1px),
+        linear-gradient(90deg, #CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.tracking-pulse {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    opacity: 0.2;
+    animation: mapPulse 2s infinite;
+}
+
+.tracking-vehicle {
+    position: relative;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    animation: bounceVehicle 1s infinite alternate;
+}
+
+.live-badge {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--danger);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+.live-badge::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--danger);
+    border-radius: var(--radius-full);
+    animation: blink 1s infinite;
+}
+
+/* Delivery Stages Indicator */
+.delivery-stages {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.stage-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    position: relative;
+    flex: 1;
+    text-align: center;
+}
+
+.step-indicator {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-tertiary);
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    z-index: 2;
+    transition: all var(--transition);
+    border: 2px solid var(--bg-primary);
+}
+
+.stage-step.completed .step-indicator {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.stage-step.current .step-indicator {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.step-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.stage-step.current .step-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.stage-step.completed .step-label {
+    color: var(--secondary);
+}
+
+.step-line {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: var(--bg-tertiary);
+    z-index: 1;
+}
+
+.stage-step.completed .step-line,
+.stage-step.current .step-line {
+    background-color: var(--secondary);
+}
+
+/* Task Details inline */
+.task-locations {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    position: relative;
+}
+
+.location-point {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    z-index: 2;
+}
+
+.location-connector {
+    position: absolute;
+    left: 9px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    background-color: var(--border);
+    border-left: 2px dashed var(--border);
+    z-index: 1;
+}
+
+/* Small Tasks List */
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge-secondary {
+    background-color: var(--secondary-light);
+    color: var(--secondary-hover);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.route-stop {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.route-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+}
+
+.pickup-dot {
+    background-color: var(--primary);
+}
+
+.dropoff-dot {
+    background-color: var(--secondary);
+}
+
+.route-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.route-line-small {
+    margin-left: 4px;
+    height: 12px;
+    width: 2px;
+    background-color: var(--border);
+}
+
+.bg-gray-50 {
+    background-color: #F8FAFC;
+}
+
+.bg-gray-100 {
+    background-color: #F1F5F9;
+}
+
+.p-4 {
+    padding: var(--spacing-4);
+}
+
+.rounded-md {
+    border-radius: var(--radius-md);
+}
+
+.py-12 {
+    padding-top: var(--spacing-12);
+    padding-bottom: var(--spacing-12);
+}
+
+.border {
+    border: 1px solid var(--border);
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.empty-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes mapPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes bounceVehicle {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (min-width: 992px) {
+    .volunteer-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}

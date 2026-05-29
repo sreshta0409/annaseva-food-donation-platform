@@ -1,0 +1,258 @@
+.dashboard {
+    padding: var(--spacing-8) 0 var(--spacing-16);
+    background-color: var(--bg-secondary);
+    min-height: calc(100vh - 80px - 300px);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+}
+
+.dashboard-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-1);
+}
+
+.dash-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+}
+
+.dash-stat {
+    border: none;
+}
+
+.dash-stat-value {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-1);
+}
+
+.dash-stat-label {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-6);
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+}
+
+.search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) calc(var(--spacing-4) + 20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    outline: none;
+    font-family: inherit;
+}
+
+.search-bar input:focus {
+    border-color: var(--primary);
+}
+
+.search-icon {
+    position: absolute;
+    left: var(--spacing-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+}
+
+.donations-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.donation-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+}
+
+.donation-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-2);
+}
+
+.donation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.meta-tag {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.text-danger {
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.donation-status {
+    text-align: right;
+    min-width: 120px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-2);
+}
+
+.status-pending {
+    background-color: var(--primary-light);
+    color: var(--primary-hover);
+}
+
+.status-accepted {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.status-delivered {
+    background-color: var(--secondary-light);
+    color: var(--secondary-hover);
+}
+
+.status-meta {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.status-ngo {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-1);
+}
+
+/* Checklist Modal Styles */
+.checklist-desc {
+    margin-bottom: var(--spacing-6);
+    color: var(--text-secondary);
+}
+
+.checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.check-item:hover {
+    border-color: var(--primary-light);
+    background-color: white;
+}
+
+.check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.check-text {
+    font-weight: 500;
+}
+
+/* Form Styles inside Modal */
+.donation-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.form-row {
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+}
+
+.flex-1 {
+    flex: 1;
+    min-width: 150px;
+}
+
+.flex-2 {
+    flex: 2;
+    min-width: 200px;
+}
+
+.image-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-8) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    background-color: var(--bg-secondary);
+    transition: all var(--transition-fast);
+}
+
+.image-upload-area:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+    .dash-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

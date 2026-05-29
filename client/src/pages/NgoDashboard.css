@@ -1,0 +1,205 @@
+.ngo-dashboard {
+    min-height: calc(100vh - 80px - 300px);
+    padding-bottom: var(--spacing-16);
+    background-color: var(--bg-secondary);
+}
+
+.bg-danger-light {
+    background-color: #FEF2F2;
+    border-bottom: 1px solid #FCA5A5;
+}
+
+.alert-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) 0;
+    font-size: 0.95rem;
+}
+
+.alert-link {
+    color: var(--danger);
+    text-decoration: underline;
+    font-weight: 600;
+    padding: 0;
+    background: none;
+}
+
+.alert-link:hover {
+    color: #B91C1C;
+}
+
+.ngo-container {
+    padding-top: var(--spacing-8);
+}
+
+.ngo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+    margin-top: var(--spacing-6);
+}
+
+.list-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-4);
+    color: var(--text-primary);
+}
+
+.donations-scroll-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ngo-card-body {
+    position: relative;
+}
+
+.ngo-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-1);
+}
+
+.ngo-card-header h3 {
+    font-size: 1.125rem;
+    padding-right: var(--spacing-10);
+    /* space for badge */
+}
+
+.ngo-card-donor {
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+}
+
+.urgent-border {
+    border-left: 4px solid var(--danger);
+}
+
+.urgent-badge {
+    background-color: var(--danger);
+    color: white;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.view-details-arrow {
+    position: absolute;
+    right: var(--spacing-6);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    background: white;
+    border-radius: var(--radius-full);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.donation-card:hover .view-details-arrow {
+    color: var(--primary);
+    background-color: var(--primary-light);
+    transform: translateY(-50%) translateX(4px);
+}
+
+.mt-3 {
+    margin-top: var(--spacing-3);
+}
+
+.mb-2 {
+    margin-bottom: var(--spacing-2);
+}
+
+.mb-4 {
+    margin-bottom: var(--spacing-4);
+}
+
+.mb-6 {
+    margin-bottom: var(--spacing-6);
+}
+
+/* Map View */
+.map-view-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.map-card {
+    height: 500px;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+}
+
+.map-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+/* Request Modal */
+.request-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+@media (min-width: 992px) {
+    .ngo-grid {
+        grid-template-columns: 350px 1fr;
+    }
+
+    .donations-scroll-list .donations-list {
+        max-height: 500px;
+        overflow-y: auto;
+        padding-right: var(--spacing-2);
+    }
+
+    /* Custom Scrollbar for list */
+    .donations-scroll-list .donations-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .donations-scroll-list .donations-list::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .donations-scroll-list .donations-list::-webkit-scrollbar-thumb {
+        background-color: var(--border);
+        border-radius: var(--radius-full);
+    }
+}
